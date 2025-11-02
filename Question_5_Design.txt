@@ -1,0 +1,49 @@
+════════════════════════════════════════════════════════════
+Question 5: ออกแบบ - CSTR_Reactor System
+Controller: Lag | Analysis & Design Method: Root Locus
+════════════════════════════════════════════════════════════
+
+【 Process Description 】
+
+Exothermic reactor - temperature control
+
+Transfer Function:
+  G(s) = 2.99*(-3.90*s + 1)/((14.69*s+1)*(5.52*s+1)*(2.76*s+1))
+
+MATLAB: tf(2.99*[-3.90 1], conv(conv([14.69 1],[5.52 1]),[2.76 1]))
+
+Parameters:
+  • K = 2.99 degC per L per min
+  • tau1 = 14.69 min
+  • tau2 = 5.52 min
+  • tau3 = 2.76 min
+  • zero_rhp = -3.90 min
+
+【 Performance Requirements 】
+
+✓ Settling Time (2% band):  <= 146.9 min
+✓ Overshoot:                 <= 14%
+✓ Phase Margin:              >= 49 deg
+✓ Gain Margin:               >= 12 dB
+
+【 Questions 】
+
+1. Design Lag Controller (8 points)
+   • Calculate Kc, beta, T
+   • Design appropriate attenuation
+
+2. Verify using Root Locus (6 points)
+   • Write MATLAB code for design
+   • Plot Root Locus to check specs
+   • Show step response
+   • Summarize design results
+
+3. Compare Alternative Design (4 points)
+   • Try auto-tuning (pidtune)
+   • Compare with manual design
+   • Show advantages-disadvantages
+
+4. Robustness Analysis (2 points)
+   • Test with ±20% plant uncertainty
+   • Analyze sensitivity
+
